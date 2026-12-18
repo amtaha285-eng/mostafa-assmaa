@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/cover-bg.jpg">
   <link rel="preload" as="image" href="assets/envelope.webp">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="locked">
 
@@ -54,6 +54,8 @@
   <button class="music" id="music-btn" type="button" aria-label="Play music" aria-pressed="false">
     <svg aria-hidden="true"><use href="#note-ico"/></svg>
   </button>
+
+  <a class="lang lang--ar" id="lang-btn" href="ar/" lang="ar" aria-label="العربية"><svg viewBox="0 -900 1565 1250" aria-hidden="true" focusable="false"><path transform="translate(0 0)" d="M343 -121 349 -108 640 -44C547 10 403 79 263 79C156 79 42 40 42 -111C42 -162 58 -229 75 -285H61C31 -205 9 -120 9 -38C9 122 94 216 252 216C370 216 514 164 628 45L653 -41C682 -139 614 -172 449 -203L372 -220ZM380 389C380 388 380 378 380 377L308 305L243 371L178 305L106 378V388L178 461L243 396L308 461Z"/><path transform="translate(372 0)" d="M107 -390C150 -336 189 -279 207 -243C152 -229 86 -220 25 -220L0 -205L40 -136C92 -140 150 -154 196 -176L214 -226C227 -262 232 -297 230 -332L250 -379L175 -494C173 -498 171 -502 168 -506H155V-505ZM241 394C242 394 242 383 241 382L164 305L87 383V394L164 471Z"/><path transform="translate(737 0)" d="M81 -200 179 -46C142 44 53 148 -132 163V175L60 255C130 170 182 66 196 -42C224 -11 247 0 277 0C309 0 326 -17 326 -49V-139C252 -139 231 -142 200 -199L143 -307H128Z"/><path transform="translate(1015 0)" d="M49 -139C20 -139 0 -133 0 -100V0C154 0 345 -26 471 -69L525 -172L518 -184L480 -176C409 -163 351 -157 303 -157C124 -157 86 -232 86 -261C86 -296 142 -341 244 -341C324 -341 387 -313 423 -282L434 -288C423 -339 390 -469 263 -469C140 -469 72 -347 72 -248C72 -203 86 -167 108 -139C89 -139 69 -139 49 -139Z"/></svg></a>
 
   <!-- ============ COVER ============ -->
   <section class="cover" id="cover">
@@ -111,7 +113,7 @@
         <div class="bigdate__year" data-reveal style="--d:.45s">2027</div>
       </div>
       <svg class="rule rule--s" data-reveal="fade" aria-hidden="true"><use href="#rule"/></svg>
-      <p class="attime" data-reveal>At 3:00 PM</p>
+      <p class="attime" data-reveal>Starts at 2:30 PM</p>
 
       <svg class="rule" data-reveal="fade" aria-hidden="true"><use href="#rule"/></svg>
       <p class="body" data-reveal id="cd-label">Counting down to our day</p>
@@ -126,32 +128,6 @@
       <a class="btn btn--ghost" id="add-cal" data-reveal href="wedding.ics">
         <svg aria-hidden="true"><use href="#cal-ico"/></svg>Add to calendar
       </a>
-    </section>
-
-    <section class="sec order">
-      <div class="sprig sprig--l" data-parallax="0.07"><img src="assets/sprig.webp" alt="" data-reveal="fade"></div>
-      <div class="sprig sprig--r2" data-parallax="0.10"><img src="assets/sprig.webp" alt="" data-reveal="fade"></div>
-
-      <h2 class="title" data-reveal>Order of the day</h2>
-      <svg class="rule rule--s" data-reveal="fade" aria-hidden="true"><use href="#rule"/></svg>
-
-      <div class="timeline" id="timeline">
-        <div class="timeline__line" aria-hidden="true"><i></i></div>
-
-        <div class="tl" data-tl>
-          <div class="tl__text"><b>3:00 PM</b><span>Katb Ketab</span><small>3:00 – 4:00 PM</small></div>
-          <div class="tl__dot" aria-hidden="true"></div>
-          <div class="tl__ico tl__ico--rings" aria-hidden="true"></div>
-        </div>
-
-        <div class="tl" data-tl>
-          <div class="tl__text"><b>7:00 PM</b><span>Open buffet</span><small>7:00 – 8:00 PM</small></div>
-          <div class="tl__dot" aria-hidden="true"></div>
-          <div class="tl__ico tl__ico--buffet" aria-hidden="true"></div>
-        </div>
-      </div>
-
-      <div class="floral floral--br" data-parallax="-0.12"><img src="assets/floral-corner.webp" alt="" data-reveal="br"></div>
     </section>
 
     <section class="sec venue">
@@ -172,6 +148,8 @@
       <div class="floral floral--l2" data-parallax="-0.10"><img src="assets/floral-spray.webp" alt="" data-reveal="l"></div>
       <div class="floral floral--r2" data-parallax="-0.16"><img src="assets/floral-spray.webp" alt="" data-reveal="r"></div>
 
+      <p class="note" data-reveal>To preserve the intimate atmosphere<br>of our celebration, we kindly request<br>an adults-only gathering.<br>We sincerely appreciate<br>your understanding.</p>
+
       <svg class="rule" data-reveal="fade" aria-hidden="true"><use href="#rule"/></svg>
       <p class="body shimmer">We can’t wait to see you</p>
       <p class="names names--s script" data-wipe><span class="wipe">Assmaa <span class="amp">&amp;</span> Mostafa</span></p>
@@ -180,6 +158,6 @@
 
   </main>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

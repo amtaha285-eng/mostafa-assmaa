@@ -179,6 +179,7 @@ body.opened main { visibility: visible; }
 .eyebrow { font-style: italic; font-size: calc(var(--u) * 5.4); color: var(--ink-soft); letter-spacing: .01em; margin-bottom: calc(var(--u) * 5); }
 .body { font-size: calc(var(--u) * 4.9); line-height: 1.62; color: var(--ink); }
 .body--gap { margin-top: calc(var(--u) * 4.2); }
+.note { font-style: italic; font-size: calc(var(--u) * 4.3); line-height: 1.6; color: var(--ink-soft); }
 .title { font-size: calc(var(--u) * 9.6); font-weight: 500; line-height: 1.15; color: var(--ink); letter-spacing: .005em; }
 .names { font-size: calc(var(--u) * 11.4); color: #232d26; margin: calc(var(--u) * 3) 0 calc(var(--u) * 1); white-space: nowrap; }
 .names--s { font-size: calc(var(--u) * 10.5); margin-top: calc(var(--u) * 6); }
@@ -368,6 +369,29 @@ body.opened .music { opacity: 1; visibility: visible; pointer-events: auto; }
 .music:not(.is-on) { color: var(--ink-soft); }
 html.static .music { transition-duration: .001s; transition-delay: 0s; }
 
+/* ---------- language button ---------- */
+.lang {
+  position: fixed; z-index: 25;
+  top: calc(env(safe-area-inset-top, 0px) + var(--u) * 3.500);
+  left: calc((100vw - var(--col)) / 2 + var(--u) * 3.500);
+  height: calc(var(--u) * 11); min-height: 44px;
+  padding: 0 calc(var(--u) * 4.4);
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px;
+  font-family: "Cormorant Garamond", serif; font-weight: 500;
+  font-size: calc(var(--u) * 4.4); letter-spacing: .04em; line-height: 1;
+  color: var(--ink); text-decoration: none;
+  border: 1px solid rgba(60, 72, 60, .45);
+  background: rgba(250, 247, 240, .78);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(90, 85, 60, .14);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s;
+}
+.lang:active { transform: scale(.94); }
+.lang--ar { font-size: calc(var(--u) * 4.6); }
+.lang svg { display: block; height: 1.25em; width: auto; fill: currentColor; }
+
 /* ============ Arabic page (ar/) ============
    Its text is drawn as shapes from Thmanyah Serif Display (see assets/source/build_ar.py),
    so sizes below are set on the element and the drawn line follows in em. */
@@ -419,3 +443,4 @@ html[lang="ar"] .tl__dot { margin-left: 0; margin-right: 1px; }
 /* names are written right to left */
 html[lang="ar"] .wipe { -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); }
 html[lang="ar"] [data-wipe].in .wipe { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); }
+html[lang="ar"] .note { font-size: calc(var(--u) * 4); --lg: .42em; }

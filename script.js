@@ -1,12 +1,12 @@
 /* ============ details to edit ============ */
 const WEDDING = {
   title: "Assmaa & Mostafa — Wedding",
-  start: "2027-01-09T15:00:00+02:00",   // Katb Ketab starts, Cairo time
-  end:   "2027-01-09T20:00:00+02:00",   // open buffet ends
+  start: "2027-01-09T14:30:00+02:00",   // the day starts, Cairo time
+  end:   "2027-01-09T20:00:00+02:00",
   venue: "Tree House Orabi",
   map: "https://www.google.com/maps/place/Tree+House+Orabi/@30.1927804,31.4965237,17z/data=!4m6!3m5!1s0x14581b2e506bca2f:0x22a1672b305af754!8m2!3d30.1927804!4d31.4965237!16s%2Fg%2F11vlw3t3ny",
   doneText: "Today is the day",
-  details: "Katb Ketab 3:00 – 4:00 PM\nOpen buffet 7:00 – 8:00 PM\n",
+  details: "",
   ics: "wedding.ics",
   musicOn: "Mute music",
   musicOff: "Play music",
@@ -238,7 +238,24 @@ $("#envelope").addEventListener("click", onOpenTap);
 if (new URLSearchParams(location.search).has("static")) document.documentElement.classList.add("static");
 
 /* open straight away with ?open (handy for previewing sections) */
-if (new URLSearchParams(location.search).has("open")) {
+const params = new URLSearchParams(location.search);
+if (params.has("open")) {
   document.documentElement.style.scrollBehavior = "auto";
   openInvitation();
+  /* arriving from the language button with the music on: carry it over.
+     Browsers refuse sound without a tap on this page, so the first tap starts it. */
+  if (params.has("music")) {
+    playMusic();
+    document.addEventListener("click", (e) => {
+      if (music.paused && !musicBtn.contains(e.target)) playMusic();
+    }, { once: true });
+  }
 }
+
+/* ---------- language button: the guest stays past the envelope ---------- */
+const langBtn = $("#lang-btn");
+if (langBtn) langBtn.addEventListener("click", (e) => {
+  if (!opened) return;                    // still on the cover: plain link
+  e.preventDefault();
+  location.href = langBtn.getAttribute("href") + "?open" + (musicWanted ? "&music" : "");
+});
