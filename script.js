@@ -163,8 +163,23 @@ function openInvitation() {
   }, reduced ? 0 : 650);
   setTimeout(() => cover.remove(), reduced ? 50 : 2500);
 }
-$("#seal").addEventListener("click", openInvitation);
-$("#envelope").addEventListener("click", openInvitation);
+/* Full screen on phones, asked for on the tap itself (browsers refuse it on page load;
+   iPhone Safari has no full screen for pages, so it is simply skipped there). */
+function goFullscreen() {
+  const el = document.documentElement;
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req || document.fullscreenElement || !matchMedia("(pointer: coarse)").matches) return;
+  try {
+    const p = req.call(el, { navigationUI: "hide" });
+    if (p && p.catch) p.catch(() => {});
+  } catch (e) { /* not allowed here: carry on without it */ }
+}
+function onOpenTap() {
+  if (!opened) goFullscreen();
+  openInvitation();
+}
+$("#seal").addEventListener("click", onOpenTap);
+$("#envelope").addEventListener("click", onOpenTap);
 
 /* ?static freezes all motion (for checking layout) */
 if (new URLSearchParams(location.search).has("static")) document.documentElement.classList.add("static");
