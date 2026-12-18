@@ -307,6 +307,9 @@ body.opened main { visibility: visible; }
 [data-reveal="l"]  { transform: translate3d(-22%, 6%, 0) rotate(-8deg); filter: blur(8px); transition-duration: 1.8s; }
 [data-reveal="r"]  { transform: translate3d(22%, 6%, 0) rotate(8deg); filter: blur(8px); transition-duration: 1.8s; }
 [data-reveal].in { opacity: 1; transform: none; filter: none; }
+/* buttons fade with opacity and movement only (no blur): phones animate those two
+   on their own thread, so the fade still shows while the page is busy scrolling */
+.btn[data-reveal] { filter: none; transition: opacity 1.5s ease, transform 1.5s var(--ease); transition-delay: var(--d, 0s); will-change: opacity, transform; }
 
 /* letters fading in at random */
 .shimmer .w { display: inline-block; white-space: nowrap; }
