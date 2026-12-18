@@ -334,3 +334,35 @@ body.opened main { visibility: visible; }
 /* ?static — everything in its final state, no motion */
 html.static *, html.static *::before, html.static *::after { animation-duration: .001s !important; animation-delay: 0s !important; transition-duration: .001s !important; transition-delay: 0s !important; }
 html.static .petals { display: none; }
+
+/* ---------- music button ---------- */
+.music {
+  position: fixed; z-index: 15;
+  top: calc(env(safe-area-inset-top, 0px) + var(--u) * 3.500);
+  right: calc((100vw - var(--col)) / 2 + var(--u) * 3.500);
+  width: calc(var(--u) * 11); height: calc(var(--u) * 11);
+  min-width: 44px; min-height: 44px;
+  display: grid; place-items: center;
+  padding: 0; border-radius: 50%;
+  color: var(--ink);
+  border: 1px solid rgba(60, 72, 60, .45);
+  background: rgba(250, 247, 240, .78);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(90, 85, 60, .14);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 1.2s var(--ease) 1.6s, visibility 0s 1.6s, transform .2s;
+}
+body.opened .music { opacity: 1; visibility: visible; pointer-events: auto; }
+.music:active { transform: scale(.94); }
+.music svg { width: 46%; height: 46%; }
+/* off: muted colour and a line through the note */
+.music::after {
+  content: ""; position: absolute; left: 24%; right: 24%; top: 50%; height: 1.5px;
+  background: currentColor; border-radius: 2px;
+  transform: rotate(-45deg) scaleX(1); transition: transform .3s var(--ease);
+}
+.music.is-on::after { transform: rotate(-45deg) scaleX(0); }
+.music:not(.is-on) { color: var(--ink-soft); }
+html.static .music { transition-duration: .001s; transition-delay: 0s; }

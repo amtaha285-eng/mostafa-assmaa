@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/cover-bg.jpg">
   <link rel="preload" as="image" href="assets/envelope.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="locked">
 
@@ -40,10 +40,20 @@
       <path d="M3.500 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.500" fill="none" stroke-linecap="round"/>
       <path d="M8 14h2M14 14h2M8 17h2" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/>
     </symbol>
+    <symbol id="note-ico" viewBox="0 0 24 24">
+      <path d="M9 17.500V5.500l10-2v12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="6.500" cy="17.500" rx="2.600" ry="2.100" fill="currentColor"/>
+      <ellipse cx="16.500" cy="15.500" rx="2.600" ry="2.100" fill="currentColor"/>
+    </symbol>
   </svg>
 
   <div class="paper" aria-hidden="true"></div>
   <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <audio id="music" src="assets/music.mp3" loop preload="none"></audio>
+  <button class="music" id="music-btn" type="button" aria-label="Play music" aria-pressed="false">
+    <svg aria-hidden="true"><use href="#note-ico"/></svg>
+  </button>
 
   <!-- ============ COVER ============ -->
   <section class="cover" id="cover">
@@ -170,6 +180,6 @@
 
   </main>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

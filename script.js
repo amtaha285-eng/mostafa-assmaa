@@ -174,8 +174,47 @@ function goFullscreen() {
     if (p && p.catch) p.catch(() => {});
   } catch (e) { /* not allowed here: carry on without it */ }
 }
+/* ---------- music: starts on the seal tap (browsers refuse sound before a tap) ---------- */
+const music = $("#music");
+const musicBtn = $("#music-btn");
+const MUSIC_VOLUME = 0.7;
+let musicWanted = false;   // the guest has it switched on
+let fadeTimer = 0;
+function showMusicState() {
+  const on = !music.paused;
+  musicBtn.classList.toggle("is-on", on);
+  musicBtn.setAttribute("aria-pressed", String(on));
+  musicBtn.setAttribute("aria-label", on ? "Mute music" : "Play music");
+}
+function fadeMusicIn() {
+  clearInterval(fadeTimer);
+  music.volume = 0;                       // (iPhone ignores volume: the track itself starts softly)
+  fadeTimer = setInterval(() => {
+    music.volume = Math.min(MUSIC_VOLUME, music.volume + MUSIC_VOLUME / 25);
+    if (music.volume >= MUSIC_VOLUME) clearInterval(fadeTimer);
+  }, 80);
+}
+function playMusic() {
+  musicWanted = true;
+  const p = music.play();
+  if (p && p.then) p.then(fadeMusicIn).catch(() => { musicWanted = false; showMusicState(); });
+}
+function stopMusic() {
+  musicWanted = false;
+  clearInterval(fadeTimer);
+  music.pause();
+}
+music.addEventListener("play", showMusicState);
+music.addEventListener("pause", showMusicState);
+musicBtn.addEventListener("click", () => (music.paused ? playMusic() : stopMusic()));
+/* quiet when the guest leaves the page (map, calendar, another app), back on return */
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { clearInterval(fadeTimer); music.pause(); }
+  else if (musicWanted) playMusic();
+});
+
 function onOpenTap() {
-  if (!opened) goFullscreen();
+  if (!opened) { goFullscreen(); playMusic(); }
   openInvitation();
 }
 $("#seal").addEventListener("click", onOpenTap);
