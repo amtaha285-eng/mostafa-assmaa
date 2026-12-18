@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/cover-bg.jpg">
   <link rel="preload" as="image" href="assets/envelope.webp">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
 </head>
 <body class="locked">
 
@@ -39,6 +39,10 @@
       <rect x="3.500" y="5" width="17" height="15" rx="2.500" fill="none" stroke="currentColor" stroke-width="1.500"/>
       <path d="M3.500 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.500" fill="none" stroke-linecap="round"/>
       <path d="M8 14h2M14 14h2M8 17h2" stroke="currentColor" stroke-width="1.500" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="clock-ico" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.500" fill="none" stroke="currentColor" stroke-width="1.500"/>
+      <path d="M12 7.400V12l3.200 2" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
     <symbol id="note-ico" viewBox="0 0 24 24">
       <path d="M9 17.500V5.500l10-2v12" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/>
@@ -113,7 +117,11 @@
         <div class="bigdate__year" data-reveal style="--d:.45s">2027</div>
       </div>
       <svg class="rule rule--s" data-reveal="fade" aria-hidden="true"><use href="#rule"/></svg>
-      <p class="attime" data-reveal>Starts at 2:30 PM</p>
+      <div class="when">
+        <div class="when__item" data-reveal><svg aria-hidden="true"><use href="#cal-ico"/></svg><span>Saturday</span></div>
+        <i class="when__sep" data-reveal="fade" style="--d:.15s" aria-hidden="true"></i>
+        <div class="when__item" data-reveal style="--d:.3s"><svg aria-hidden="true"><use href="#clock-ico"/></svg><span>Starts at 2:30 PM</span></div>
+      </div>
 
       <svg class="rule" data-reveal="fade" aria-hidden="true"><use href="#rule"/></svg>
       <p class="body" data-reveal id="cd-label">Counting down to our day</p>
