@@ -8,7 +8,7 @@ UID:mostafa-assmaa-20270109@wedding-invitation
 DTSTAMP:20261218T080000Z
 DTSTART:20270109T130000Z
 DTEND:20270109T180000Z
-SUMMARY:زفاف مصطفى وأسماء
+SUMMARY:زفاف أسماء ومصطفى
 LOCATION:Tree House Orabi
 GEO:30.1927804;31.4965237
 DESCRIPTION:كتب الكتاب 3:00 – 4:00 عصرًا\nالبوفيه 
@@ -19,7 +19,7 @@ URL:https://www.google.com/maps/place/Tree+House+Orabi/@30.1927804,31.4965
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
-DESCRIPTION:زفاف مصطفى وأسماء
+DESCRIPTION:زفاف أسماء ومصطفى
 END:VALARM
 END:VEVENT
 END:VCALENDAR

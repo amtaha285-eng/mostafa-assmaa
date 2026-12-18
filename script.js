@@ -1,6 +1,6 @@
 /* ============ details to edit ============ */
 const WEDDING = {
-  title: "Mostafa & Assmaa — Wedding",
+  title: "Assmaa & Mostafa — Wedding",
   start: "2027-01-09T15:00:00+02:00",   // Katb Ketab starts, Cairo time
   end:   "2027-01-09T20:00:00+02:00",   // open buffet ends
   venue: "Tree House Orabi",
