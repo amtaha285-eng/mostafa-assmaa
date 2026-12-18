@@ -366,3 +366,57 @@ body.opened .music { opacity: 1; visibility: visible; pointer-events: auto; }
 .music.is-on::after { transform: rotate(-45deg) scaleX(0); }
 .music:not(.is-on) { color: var(--ink-soft); }
 html.static .music { transition-duration: .001s; transition-delay: 0s; }
+
+/* ============ Arabic page (ar/) ============
+   Its text is drawn as shapes from Thmanyah Serif Display (see assets/source/build_ar.py),
+   so sizes below are set on the element and the drawn line follows in em. */
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; -webkit-clip-path: inset(50%); clip-path: inset(50%); white-space: nowrap; }
+.t { display: block; margin-inline: auto; width: calc(var(--w) * 1em); max-width: 100%; height: auto; fill: currentColor; overflow: visible; }
+.t .amp { opacity: .8; }
+html[lang="ar"] body { line-height: 1; }
+html[lang="ar"] .t + .sr + .t { margin-top: var(--lg, .3em); }
+
+html[lang="ar"] .cover__lead { font-size: calc(var(--u) * 4.6); --lg: .22em; margin-bottom: calc(var(--u) * 2); }
+html[lang="ar"] .cover__hint { font-size: calc(var(--u) * 4.4); margin-top: calc(var(--u) * 2); }
+html[lang="ar"] .cover__lead .t, html[lang="ar"] .cover__hint .t {
+  filter: drop-shadow(0 0 calc(var(--u) * 1.2) rgba(250, 247, 240, .95)) drop-shadow(0 0 calc(var(--u) * 2.4) rgba(250, 247, 240, .9));
+}
+html[lang="ar"] .envelope__names { font-size: calc(var(--u) * 7.2); top: var(--names-top, 12.5%); }
+html[lang="ar"] .envelope__date { font-size: calc(var(--u) * 3.3); top: var(--date-top, 33%); }
+html[lang="ar"] .seal__mono { font-size: calc(var(--u) * 4.4); transform: translateY(2%); }
+html[lang="ar"] .seal__mono .t { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .85)) drop-shadow(0 -1px .5px rgba(120, 105, 75, .45)); }
+
+html[lang="ar"] .eyebrow { font-size: calc(var(--u) * 4.7); margin-bottom: calc(var(--u) * 4); }
+html[lang="ar"] .body { font-size: calc(var(--u) * 4.5); --lg: .42em; }
+html[lang="ar"] .title { font-size: calc(var(--u) * 8.2); }
+html[lang="ar"] .names { font-size: calc(var(--u) * 10.4); margin: calc(var(--u) * 4) 0 calc(var(--u) * 2); }
+html[lang="ar"] .names--s { font-size: calc(var(--u) * 9.4); margin-top: calc(var(--u) * 6); }
+html[lang="ar"] .fullnames { font-size: calc(var(--u) * 3.8); }
+html[lang="ar"] .fullnames .and { display: block; font-size: 1em; margin: .1em 0; }
+html[lang="ar"] .dateline { font-size: calc(var(--u) * 4.7); }
+html[lang="ar"] .dateline--s { font-size: calc(var(--u) * 4); }
+html[lang="ar"] .bigdate__day { font-size: calc(var(--u) * 24); }
+html[lang="ar"] .bigdate__month { font-size: calc(var(--u) * 9); margin-top: calc(var(--u) * -3); }
+html[lang="ar"] .bigdate__year { font-size: calc(var(--u) * 6.8); margin-top: calc(var(--u) * 1); }
+html[lang="ar"] .attime { font-size: calc(var(--u) * 4.8); }
+html[lang="ar"] .cd b { font-size: calc(var(--u) * 7); }
+html[lang="ar"] .cd span { font-size: calc(var(--u) * 3.5); margin-top: calc(var(--u) * .4); }
+html[lang="ar"] .btn { font-size: calc(var(--u) * 4.3); padding-top: calc(var(--u) * 2.4); padding-bottom: calc(var(--u) * 2.4); }
+html[lang="ar"] .btn svg.t { display: block; margin: 0; width: calc(var(--w) * 1em); height: auto; }
+html[lang="ar"] .arch__name { font-size: calc(var(--u) * 6.8); }
+html[lang="ar"] .arch__place { font-size: calc(var(--u) * 4.2); margin: calc(var(--u) * .5) 0 calc(var(--u) * 5); }
+
+/* timeline mirrored: text on the right, icons on the left */
+html[lang="ar"] .timeline { text-align: right; }
+html[lang="ar"] .timeline__line { left: auto; right: 58%; }
+html[lang="ar"] .tl__text { padding-left: 0; padding-right: calc(var(--u) * 3); transform: translateX(18px); }
+html[lang="ar"] .tl.in .tl__text { transform: none; }
+html[lang="ar"] .tl__text .t { margin-inline: 0 auto; }
+html[lang="ar"] .tl__text b { font-size: calc(var(--u) * 6.2); }
+html[lang="ar"] .tl__text span { font-size: calc(var(--u) * 4.8); margin-top: 0; }
+html[lang="ar"] .tl__text small { font-size: calc(var(--u) * 4); margin-top: 0; }
+html[lang="ar"] .tl__dot { margin-left: 0; margin-right: 1px; }
+
+/* names are written right to left */
+html[lang="ar"] .wipe { -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0 0 0 100%); }
+html[lang="ar"] [data-wipe].in .wipe { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); }

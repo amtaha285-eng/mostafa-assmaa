@@ -6,6 +6,11 @@ const WEDDING = {
   venue: "Tree House Orabi",
   map: "https://www.google.com/maps/place/Tree+House+Orabi/@30.1927804,31.4965237,17z/data=!4m6!3m5!1s0x14581b2e506bca2f:0x22a1672b305af754!8m2!3d30.1927804!4d31.4965237!16s%2Fg%2F11vlw3t3ny",
   doneText: "Today is the day",
+  details: "Katb Ketab 3:00 – 4:00 PM\nOpen buffet 7:00 – 8:00 PM\n",
+  ics: "wedding.ics",
+  musicOn: "Mute music",
+  musicOff: "Play music",
+  ...(window.INVITE || {}),             // another language page (ar/) sets its own wording here
 };
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -37,6 +42,7 @@ function splitLetters(el) {
   });
 }
 $$(".shimmer").forEach((el) => {
+  if (el.querySelector("svg.t")) return;   // drawn text (Arabic page) is already split into words
   el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
   splitLetters(el);
 });
@@ -70,11 +76,19 @@ function tick() {
   const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
   const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
   const s = Math.floor(diff / 1e3);
-  $("#cd-d").textContent = pad(d);
-  $("#cd-h").textContent = pad(h);
-  $("#cd-m").textContent = pad(m);
-  $("#cd-s").textContent = pad(s);
-  if (target - Date.now() <= 0) $("#cd-label").textContent = WEDDING.doneText;
+  setNum("#cd-d", pad(d));
+  setNum("#cd-h", pad(h));
+  setNum("#cd-m", pad(m));
+  setNum("#cd-s", pad(s));
+  if (target - Date.now() <= 0) {
+    if (WEDDING.done) WEDDING.done(); else $("#cd-label").textContent = WEDDING.doneText;
+  }
+}
+function setNum(sel, str) {
+  const el = $(sel);
+  if (el.dataset.v === str) return;
+  el.dataset.v = str;
+  if (WEDDING.number) el.innerHTML = WEDDING.number(str); else el.textContent = str;
 }
 tick();
 setInterval(tick, 1000);
@@ -89,7 +103,7 @@ $("#map-link").href = WEDDING.map;
   const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   btn.removeAttribute("download");
   if (isIOS) {
-    btn.href = "wedding.ics";
+    btn.href = WEDDING.ics;
     return;
   }
   const z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
@@ -98,7 +112,7 @@ $("#map-link").href = WEDDING.map;
     text: WEDDING.title,
     dates: z(WEDDING.start) + "/" + z(WEDDING.end),
     location: WEDDING.venue,
-    details: "Katb Ketab 3:00 – 4:00 PM\nOpen buffet 7:00 – 8:00 PM\n" + WEDDING.map,
+    details: WEDDING.details + WEDDING.map,
   });
   btn.href = "https://calendar.google.com/calendar/render?" + q.toString();
   btn.target = "_blank";
@@ -184,7 +198,7 @@ function showMusicState() {
   const on = !music.paused;
   musicBtn.classList.toggle("is-on", on);
   musicBtn.setAttribute("aria-pressed", String(on));
-  musicBtn.setAttribute("aria-label", on ? "Mute music" : "Play music");
+  musicBtn.setAttribute("aria-label", on ? WEDDING.musicOn : WEDDING.musicOff);
 }
 function fadeMusicIn() {
   clearInterval(fadeTimer);
