@@ -465,3 +465,7 @@ html[lang="ar"] .wipe { -webkit-clip-path: inset(0 0 0 100%); clip-path: inset(0
 html[lang="ar"] [data-wipe].in .wipe { -webkit-clip-path: inset(0 0 0 0); clip-path: inset(0 0 0 0); }
 html[lang="ar"] .note { font-size: calc(var(--u) * 4); --lg: .42em; }
 html[lang="ar"] .when__item { font-size: calc(var(--u) * 4.3); }
+/* a line that ends with an emoji: the words are drawn shapes, the emoji is a real character */
+html[lang="ar"] .tline { display: flex; justify-content: center; align-items: center; gap: .4em; margin-top: var(--lg, .3em); }
+html[lang="ar"] .tline .t { margin: 0; }
+.emo { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: 1.1em; line-height: 1; }
