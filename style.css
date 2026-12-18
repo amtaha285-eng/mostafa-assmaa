@@ -178,6 +178,7 @@ body.opened main { visibility: visible; }
 
 .eyebrow { font-style: italic; font-size: calc(var(--u) * 5.4); color: var(--ink-soft); letter-spacing: .01em; margin-bottom: calc(var(--u) * 5); }
 .body { font-size: calc(var(--u) * 4.9); line-height: 1.62; color: var(--ink); }
+.body--gap { margin-top: calc(var(--u) * 4.2); }
 .title { font-size: calc(var(--u) * 9.6); font-weight: 500; line-height: 1.15; color: var(--ink); letter-spacing: .005em; }
 .names { font-size: calc(var(--u) * 11.4); color: #232d26; margin: calc(var(--u) * 3) 0 calc(var(--u) * 1); white-space: nowrap; }
 .names--s { font-size: calc(var(--u) * 10.5); margin-top: calc(var(--u) * 6); }
