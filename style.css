@@ -348,8 +348,7 @@ html.static .petals { display: none; }
   padding: 0; border-radius: 50%;
   color: var(--ink);
   border: 1px solid rgba(60, 72, 60, .45);
-  background: rgba(250, 247, 240, .78);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(250, 247, 240, .94);   /* solid, no blur behind: a blurred backdrop re-renders every frame under an animation */
   box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(90, 85, 60, .14);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -382,8 +381,7 @@ html.static .music { transition-duration: .001s; transition-delay: 0s; }
   font-size: calc(var(--u) * 4.4); letter-spacing: .04em; line-height: 1;
   color: var(--ink); text-decoration: none;
   border: 1px solid rgba(60, 72, 60, .45);
-  background: rgba(250, 247, 240, .78);
-  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(250, 247, 240, .94);   /* solid, no blur behind: a blurred backdrop re-renders every frame under an animation */
   box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(90, 85, 60, .14);
   -webkit-tap-highlight-color: transparent;
   transition: transform .2s;
