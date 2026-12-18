@@ -191,7 +191,7 @@ function goFullscreen() {
 /* ---------- music: starts on the seal tap (browsers refuse sound before a tap) ---------- */
 const music = $("#music");
 const musicBtn = $("#music-btn");
-const MUSIC_VOLUME = 0.7;
+const MUSIC_VOLUME = 1;      // the level and the soft start are in the file itself (iPhone ignores volume)
 let musicWanted = false;   // the guest has it switched on
 let fadeTimer = 0;
 function showMusicState() {
