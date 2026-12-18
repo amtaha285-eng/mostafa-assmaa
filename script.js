@@ -82,21 +82,27 @@ setInterval(tick, 1000);
 /* ---------- map + calendar ---------- */
 $("#map-link").href = WEDDING.map;
 (function calendar() {
+  // iPhone / iPad open the .ics file straight in Calendar; other phones and
+  // computers get Google Calendar with the event already filled in.
+  const btn = $("#add-cal");
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  btn.removeAttribute("download");
+  if (isIOS) {
+    btn.href = "wedding.ics";
+    return;
+  }
   const z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-  const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-    "BEGIN:VEVENT",
-    "UID:mostafa-assmaa-20270109@invitation",
-    "DTSTAMP:" + z(new Date().toISOString()),
-    "DTSTART:" + z(WEDDING.start),
-    "DTEND:" + z(WEDDING.end),
-    "SUMMARY:" + WEDDING.title,
-    "LOCATION:" + WEDDING.venue,
-    "DESCRIPTION:Katb Ketab 3:00–4:00 PM\\nOpen buffet 7:00–8:00 PM\\n" + WEDDING.map,
-    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + WEDDING.title, "END:VALARM",
-    "END:VEVENT", "END:VCALENDAR",
-  ].join("\r\n");
-  $("#add-cal").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+  const q = new URLSearchParams({
+    action: "TEMPLATE",
+    text: WEDDING.title,
+    dates: z(WEDDING.start) + "/" + z(WEDDING.end),
+    location: WEDDING.venue,
+    details: "Katb Ketab 3:00 – 4:00 PM\nOpen buffet 7:00 – 8:00 PM\n" + WEDDING.map,
+  });
+  btn.href = "https://calendar.google.com/calendar/render?" + q.toString();
+  btn.target = "_blank";
+  btn.rel = "noopener";
 })();
 
 /* ---------- scroll reveals ---------- */
