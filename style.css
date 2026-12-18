@@ -320,6 +320,15 @@ body.opened main { visibility: visible; }
 /* buttons fade with opacity and movement only (no blur): phones animate those two
    on their own thread, so the fade still shows while the page is busy scrolling */
 .btn[data-reveal] { filter: none; transition: opacity 1.5s ease, transform 1.5s var(--ease); transition-delay: var(--d, 0s); will-change: opacity, transform; }
+/* location card: a calm entrance. Slow fade with a very small rise; no blur, and the pin
+   settles into place instead of dropping and bouncing */
+.arch[data-reveal], .arch [data-reveal] {
+  transform: translate3d(0, 8px, 0); filter: none;
+  transition: opacity 2s ease, transform 2s cubic-bezier(.25, .6, .3, 1);
+  transition-delay: var(--d, 0s);
+}
+.arch [data-reveal="drop"] { transform: translate3d(0, -8px, 0); }
+.arch[data-reveal].in, .arch [data-reveal].in { transform: none; }
 
 /* letters fading in at random */
 .shimmer .w { display: inline-block; white-space: nowrap; }
