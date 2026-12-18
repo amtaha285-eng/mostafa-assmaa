@@ -142,7 +142,7 @@ body.opened .petals { opacity: 1; }
 .seal__mono {
   font-family: var(--serif);
   font-weight: 500;
-  font-size: calc(var(--u) * 6.4);
+  font-size: calc(var(--u) * 4.5);
   letter-spacing: .02em;
   line-height: 1;
   color: rgba(176, 164, 136, .9);
@@ -193,7 +193,7 @@ body.opened main { visibility: visible; }
 .bigdate__day { font-size: calc(var(--u) * 27); font-weight: 500; letter-spacing: -.02em; }
 .bigdate__month { font-size: calc(var(--u) * 10); margin-top: calc(var(--u) * -1); }
 .bigdate__year { font-size: calc(var(--u) * 7.6); letter-spacing: .12em; margin-top: calc(var(--u) * 3); }
-.attime { font-size: calc(var(--u) * 6.4); font-weight: 500; }
+.attime { font-size: calc(var(--u) * 5.2); font-weight: 500; }
 
 .countdown { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 2.600); margin: calc(var(--u) * 5) 0 calc(var(--u) * 8); }
 .cd {
