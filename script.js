@@ -43,7 +43,9 @@ function splitLetters(el) {
 }
 $$(".shimmer").forEach((el) => {
   if (el.querySelector("svg.t")) return;   // drawn text (Arabic page) is already split into words
-  el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+  const plain = el.cloneNode(true);                       // line breaks read as spaces
+  plain.querySelectorAll("br").forEach((b) => b.replaceWith(" "));
+  el.setAttribute("aria-label", plain.textContent.replace(/\s+/g, " ").trim());
   splitLetters(el);
 });
 
