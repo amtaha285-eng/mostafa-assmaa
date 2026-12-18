@@ -406,7 +406,7 @@ html[lang="ar"] .cover__hint { font-size: calc(var(--u) * 4.4); margin-top: calc
 html[lang="ar"] .cover__lead .t, html[lang="ar"] .cover__hint .t {
   filter: drop-shadow(0 0 calc(var(--u) * 1.2) rgba(250, 247, 240, .95)) drop-shadow(0 0 calc(var(--u) * 2.4) rgba(250, 247, 240, .9));
 }
-html[lang="ar"] .envelope__names { font-size: calc(var(--u) * 7.2); top: var(--names-top, 12.5%); }
+html[lang="ar"] .envelope__names { font-size: calc(var(--u) * 6.2); top: var(--names-top, 14%); }
 html[lang="ar"] .envelope__date { font-size: calc(var(--u) * 3.3); top: var(--date-top, 33%); }
 
 html[lang="ar"] .eyebrow { font-size: calc(var(--u) * 4.7); margin-bottom: calc(var(--u) * 4); }
