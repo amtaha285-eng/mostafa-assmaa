@@ -383,8 +383,6 @@ html[lang="ar"] .cover__lead .t, html[lang="ar"] .cover__hint .t {
 }
 html[lang="ar"] .envelope__names { font-size: calc(var(--u) * 7.2); top: var(--names-top, 12.5%); }
 html[lang="ar"] .envelope__date { font-size: calc(var(--u) * 3.3); top: var(--date-top, 33%); }
-html[lang="ar"] .seal__mono { font-size: calc(var(--u) * 4.4); transform: translateY(2%); }
-html[lang="ar"] .seal__mono .t { filter: drop-shadow(0 1px 0 rgba(255, 255, 255, .85)) drop-shadow(0 -1px .5px rgba(120, 105, 75, .45)); }
 
 html[lang="ar"] .eyebrow { font-size: calc(var(--u) * 4.7); margin-bottom: calc(var(--u) * 4); }
 html[lang="ar"] .body { font-size: calc(var(--u) * 4.5); --lg: .42em; }
