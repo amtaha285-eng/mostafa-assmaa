@@ -334,6 +334,9 @@ body.opened main { visibility: visible; }
 .shimmer .w { display: inline-block; white-space: nowrap; }
 .shimmer .ch { opacity: 0; transition: opacity 1s ease; transition-delay: var(--cd, 0s); }
 .shimmer.in .ch { opacity: 1; }
+/* an emoji at the end of a line fades in with that line, landing with its last letters */
+.shimmer .emo { opacity: 0; transition: opacity 1s ease .9s; }
+.shimmer.in .emo { opacity: 1; }
 
 /* names written left to right */
 .wipe {
@@ -351,7 +354,7 @@ body.opened main { visibility: visible; }
 
 @media (prefers-reduced-motion: reduce) {
   .petals { display: none; }
-  [data-reveal], .shimmer .ch, .wipe, .tl__text, .tl__dot, .tl__ico { transition-duration: .01s !important; transition-delay: 0s !important; }
+  [data-reveal], .shimmer .ch, .shimmer .emo, .wipe, .tl__text, .tl__dot, .tl__ico { transition-duration: .01s !important; transition-delay: 0s !important; }
   .seal::before, .seal::after, .cover__hint { animation: none; }
 }
 
