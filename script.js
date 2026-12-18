@@ -1,0 +1,170 @@
+/* ============ details to edit ============ */
+const WEDDING = {
+  title: "Mostafa & Assmaa — Wedding",
+  start: "2027-01-09T15:00:00+02:00",   // Katb Ketab starts, Cairo time
+  end:   "2027-01-09T20:00:00+02:00",   // open buffet ends
+  venue: "Tree House Orabi",
+  map: "https://www.google.com/maps/place/Tree+House+Orabi/@30.1927804,31.4965237,17z/data=!4m6!3m5!1s0x14581b2e506bca2f:0x22a1672b305af754!8m2!3d30.1927804!4d31.4965237!16s%2Fg%2F11vlw3t3ny",
+  doneText: "Today is the day",
+};
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- letters that fade in at random ---------- */
+function splitLetters(el) {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach((node) => {
+    const frag = document.createDocumentFragment();
+    node.nodeValue.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(" ")); return; }
+      const w = document.createElement("span");
+      w.className = "w";
+      [...part].forEach((c) => {
+        const ch = document.createElement("span");
+        ch.className = "ch";
+        ch.textContent = c;
+        ch.style.setProperty("--cd", (Math.random() * 1.3).toFixed(2) + "s");
+        w.appendChild(ch);
+      });
+      frag.appendChild(w);
+    });
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+$$(".shimmer").forEach((el) => {
+  el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+  splitLetters(el);
+});
+
+/* ---------- petals ---------- */
+(function petals() {
+  if (reduced) return;
+  const box = $("#petals");
+  const n = 16;
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("i");
+    p.className = "petal";
+    const size = 6 + Math.random() * 9;
+    p.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "%");
+    p.style.setProperty("--s", size.toFixed(1) + "px");
+    p.style.setProperty("--o", (0.35 + Math.random() * 0.5).toFixed(2));
+    p.style.setProperty("--b", size > 12 ? "1px" : "0px");
+    p.style.setProperty("--t", (11 + Math.random() * 12).toFixed(1) + "s");
+    p.style.setProperty("--dl", (-Math.random() * 20).toFixed(1) + "s");
+    p.style.setProperty("--sway", (Math.random() > 0.5 ? 1 : -1) * (14 + Math.random() * 30) + "px");
+    box.appendChild(p);
+  }
+})();
+
+/* ---------- countdown ---------- */
+const target = new Date(WEDDING.start).getTime();
+const pad = (n) => String(n).padStart(2, "0");
+function tick() {
+  let diff = Math.max(0, target - Date.now());
+  const d = Math.floor(diff / 864e5); diff -= d * 864e5;
+  const h = Math.floor(diff / 36e5);  diff -= h * 36e5;
+  const m = Math.floor(diff / 6e4);   diff -= m * 6e4;
+  const s = Math.floor(diff / 1e3);
+  $("#cd-d").textContent = pad(d);
+  $("#cd-h").textContent = pad(h);
+  $("#cd-m").textContent = pad(m);
+  $("#cd-s").textContent = pad(s);
+  if (target - Date.now() <= 0) $("#cd-label").textContent = WEDDING.doneText;
+}
+tick();
+setInterval(tick, 1000);
+
+/* ---------- map + calendar ---------- */
+$("#map-link").href = WEDDING.map;
+(function calendar() {
+  const z = (iso) => new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Wedding Invitation//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    "UID:mostafa-assmaa-20270109@invitation",
+    "DTSTAMP:" + z(new Date().toISOString()),
+    "DTSTART:" + z(WEDDING.start),
+    "DTEND:" + z(WEDDING.end),
+    "SUMMARY:" + WEDDING.title,
+    "LOCATION:" + WEDDING.venue,
+    "DESCRIPTION:Katb Ketab 3:00–4:00 PM\\nOpen buffet 7:00–8:00 PM\\n" + WEDDING.map,
+    "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:" + WEDDING.title, "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n");
+  $("#add-cal").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+})();
+
+/* ---------- scroll reveals ---------- */
+let io;
+function startReveals() {
+  io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("in");
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+  $$("[data-reveal], .shimmer, [data-wipe], [data-tl]").forEach((el) => io.observe(el));
+}
+
+/* ---------- parallax + timeline line ---------- */
+const parallaxEls = $$("[data-parallax]").map((el) => ({ el, f: parseFloat(el.dataset.parallax) }));
+const timeline = $("#timeline");
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const vh = innerHeight;
+    if (!reduced) {
+      parallaxEls.forEach(({ el, f }) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const off = (r.top + r.height / 2 - vh / 2) * f;
+        el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+      });
+    }
+    if (timeline) {
+      const r = timeline.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.72 - r.top) / r.height));
+      timeline.style.setProperty("--p", p.toFixed(3));
+    }
+    ticking = false;
+  });
+}
+addEventListener("scroll", onScroll, { passive: true });
+addEventListener("resize", onScroll);
+
+/* ---------- opening the envelope ---------- */
+const cover = $("#cover");
+let opened = false;
+function openInvitation() {
+  if (opened) return;
+  opened = true;
+  scrollTo(0, 0);
+  document.body.classList.add("opened");
+  cover.classList.add("is-opening");
+  setTimeout(() => {
+    cover.classList.add("is-leaving");
+    document.body.classList.remove("locked");
+    startReveals();
+    onScroll();
+  }, reduced ? 0 : 650);
+  setTimeout(() => cover.remove(), reduced ? 50 : 2500);
+}
+$("#seal").addEventListener("click", openInvitation);
+$("#envelope").addEventListener("click", openInvitation);
+
+/* ?static freezes all motion (for checking layout) */
+if (new URLSearchParams(location.search).has("static")) document.documentElement.classList.add("static");
+
+/* open straight away with ?open (handy for previewing sections) */
+if (new URLSearchParams(location.search).has("open")) {
+  document.documentElement.style.scrollBehavior = "auto";
+  openInvitation();
+}
